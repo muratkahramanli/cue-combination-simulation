@@ -12,7 +12,7 @@ perceived distance = w * (visual distance) + (1 - w) * (body distance)
 
 where `w` is the **visual weight** (0 = trust the body only, 1 = trust the eyes only).
 
-Because no real data has been collected yet, the script creates **fake participants**
+Data collection for the main study is ongoing; this repository uses simulated data to test the analysis pipeline. the script creates **fake participants**
 with a known, built-in `w` (following the MLE / reliability-weighting idea), and then
 checks whether the analysis can recover it.
 
