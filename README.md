@@ -1,4 +1,4 @@
-# VIPER – Simulation of Visual–Proprioceptive Cue Combination
+# Simulation of Visual–Proprioceptive Cue Combination
 
 A simple, heavily commented R simulation for a VR distance-walking experiment.
 
@@ -12,9 +12,11 @@ perceived distance = w * (visual distance) + (1 - w) * (body distance)
 
 where `w` is the **visual weight** (0 = trust the body only, 1 = trust the eyes only).
 
-Data collection for the main study is ongoing; this repository uses simulated data to test the analysis pipeline. the script creates **simulated observers**
+This is a **parameter-recovery simulation**: the script creates **simulated participants**
 with a known, built-in `w` (following the MLE / reliability-weighting idea), and then
-checks whether the analysis can recover it.
+checks whether the analysis can recover it. Data collection for the main study is
+ongoing; the simulation is used to test the analysis pipeline before real data are
+analyzed. Distances, gains and noise levels are illustrative.
 
 ## What the script does
 
@@ -22,7 +24,7 @@ checks whether the analysis can recover it.
 |------|--------------|
 | 0 | Load packages |
 | 1 | Describe the experiment (participants, distances, gains, repeats) |
-| 2 | Create fake participants, each with a true visual weight `w` |
+| 2 | Create simulated participants, each with a true visual weight `w` |
 | 3 | Create the trials and simulate the responses |
 | 4 | Plot the data |
 | 5 | Estimate `w` per participant with simple arithmetic |

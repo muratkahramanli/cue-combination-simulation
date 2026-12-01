@@ -1,5 +1,5 @@
 # =============================================================================
-#  VIPER - A SIMPLE SIMULATION (step by step, with lots of comments)
+#  VISUAL-PROPRIOCEPTIVE CUE COMBINATION - A PARAMETER-RECOVERY SIMULATION
 # =============================================================================
 #
 #  HOW TO USE THIS SCRIPT
@@ -11,11 +11,11 @@
 #
 #  WHAT DOES THIS SCRIPT DO?
 #  -------------------------
-#  We have not collected any real data yet. So we create FAKE (simulated)
-#  participants with the computer.
+#  Data collection for the main study is ongoing. Before analyzing real
+#  data, we create SIMULATED participants with the computer.
 #
-#  Because WE decide how these fake participants behave, we already know the
-#  "true answer". Then we run our analysis on the fake data and ask:
+#  Because WE decide how these simulated participants behave, we already know the
+#  "true answer". Then we run our analysis on the simulated data and ask:
 #
 #      "Does our analysis find the true answer that we secretly built in?"
 #
@@ -55,14 +55,14 @@
 #
 #  The "MLE model" (Maximum Likelihood Estimation) adds one more idea:
 #  the brain gives MORE weight to the cue that is MORE RELIABLE
-#  (= less noisy). We build this idea into our fake participants.
+#  (= less noisy). We build this idea into our simulated participants.
 #
 #
 #  THE PLAN OF THIS SCRIPT
 #  -----------------------
 #    Step 0: Load packages
 #    Step 1: Describe the experiment (how many people, distances, gains)
-#    Step 2: Create fake participants (each with their own true w)
+#    Step 2: Create simulated participants (each with their own true w)
 #    Step 3: Create the trials and simulate the answers
 #    Step 4: Look at the data with a plot
 #    Step 5: Estimate w for each participant (simple arithmetic)
@@ -87,9 +87,9 @@ library(tidyverse)   # tools for working with tables + plots (ggplot2)
 library(lme4)        # mixed models, with the function lmer()
 
 # Computers make "random" numbers with a recipe. set.seed() fixes the
-# starting point of that recipe. This way you get the SAME fake data every
+# starting point of that recipe. This way you get the SAME simulated data every
 # time you run the script, so your results are reproducible.
-# (Change 2026 to any other number to get a different fake data set.)
+# (Change 2026 to any other number to get a different simulated data set.)
 set.seed(2026)
 
 
@@ -110,10 +110,10 @@ n_trials_per_person
 
 
 # -----------------------------------------------------------------------------
-# STEP 2: Create the fake participants
+# STEP 2: Create the simulated participants
 # -----------------------------------------------------------------------------
 # Every real person is a bit "noisy": if you ask them the same thing twice,
-# they give slightly different answers. We give each fake person a noise
+# they give slightly different answers. We give each simulated participant a noise
 # level for each cue.
 #
 # We write noise as a PROPORTION of the distance:
@@ -151,12 +151,12 @@ participants <- participants |>
     w_true = reliability_visual / (reliability_visual + reliability_body)
   )
 
-# Look at the table. Each row is one fake person.
+# Look at the table. Each row is one simulated participant.
 print(participants)
 
 # A histogram shows how the true weights are spread across people.
 hist(participants$w_true,
-     main = "True visual weights of the fake participants",
+     main = "True visual weights of the simulated participants",
      xlab = "w (visual weight)")
 
 
@@ -348,7 +348,7 @@ model_lmer <- lmer(response ~ body_distance + conflict + (1 + conflict | id),
 #     different from zero.
 #   You will probably see the message "boundary (singular) fit". Don't
 #   panic: it means people barely differ in one of the random effects.
-#   Here that is true by design: our fake people have no personal
+#   Here that is true by design: our simulated participants have no personal
 #   "starting point", so the (Intercept) variance under "Random effects"
 #   is 0. With real data this message may disappear.
 summary(model_lmer)
