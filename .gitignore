@@ -1,0 +1,11 @@
+# RStudio / R session files
+.Rproj.user/
+.Rhistory
+.RData
+.Ruserdata
+
+# Plots saved automatically when running with Rscript
+Rplots.pdf
+
+# Saved brms model (re-created when you run Step 7)
+viper_brms_simple.rds
